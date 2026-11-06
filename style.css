@@ -458,6 +458,19 @@
     background: color-mix(in srgb, var(--SmartThemeBodyColor) 6%, var(--SmartThemeBlurTintColor)) !important;
 }
 
+/* 上面强制 opacity/filter 会吞掉 ST 原生的禁用样式，这里还原，让组内关闭的条目和组外一样变淡变灰 */
+#world_popup_entries_list .wi-group-content .world_entry.disabledWIEntry,
+#WorldInfo .wi-group-content .world_entry.disabledWIEntry {
+    opacity: 0.4 !important;
+    filter: grayscale(1) !important;
+}
+
+#world_popup_entries_list .wi-group-content .world_entry.disabledWIEntry:is(:hover, :focus-visible),
+#WorldInfo .wi-group-content .world_entry.disabledWIEntry:is(:hover, :focus-visible) {
+    opacity: 1 !important;
+    filter: grayscale(0.5) !important;
+}
+
 /* 移除条目的伪元素（可能用于遮罩效果） */
 #world_popup_entries_list .wi-group-content .world_entry::before,
 #world_popup_entries_list .wi-group-content .world_entry::after,
