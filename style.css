@@ -440,9 +440,9 @@
     z-index: 1;
     /* 强制覆盖主题的shadow_color影响 */
     box-shadow: none !important;
-    /* 使用深色背景 - 使用多种写法确保覆盖 */
-    background-color: #282a2d !important;
-    background: #282a2d !important;
+    /* 跟随主题面板色，不写死深色（亮色主题下深底会让文字看不清） */
+    background-color: var(--SmartThemeBlurTintColor) !important;
+    background: var(--SmartThemeBlurTintColor) !important;
     background-image: none !important;
     /* 移除任何可能的滤镜或混合模式 */
     filter: none !important;
@@ -454,8 +454,8 @@
 /* 条目hover状态 */
 #world_popup_entries_list .wi-group-content .world_entry:hover,
 #WorldInfo .wi-group-content .world_entry:hover {
-    background-color: #32343a !important;
-    background: #32343a !important;
+    background-color: color-mix(in srgb, var(--SmartThemeBodyColor) 6%, var(--SmartThemeBlurTintColor)) !important;
+    background: color-mix(in srgb, var(--SmartThemeBodyColor) 6%, var(--SmartThemeBlurTintColor)) !important;
 }
 
 /* 移除条目的伪元素（可能用于遮罩效果） */
@@ -494,9 +494,9 @@
 #WorldInfo .wi-group-container,
 .wi-group-container {
     box-shadow: none !important;
-    /* 直接使用深色，不使用主题变量 */
-    background: rgba(0, 0, 0, 0.15) !important;
-    background-color: rgba(0, 0, 0, 0.15) !important;
+    /* 用文字色做淡叠加：暗色主题略提亮，亮色主题略压暗 */
+    background: color-mix(in srgb, var(--SmartThemeBodyColor) 5%, transparent) !important;
+    background-color: color-mix(in srgb, var(--SmartThemeBodyColor) 5%, transparent) !important;
 }
 
 #world_popup_entries_list .wi-group-container::before,
@@ -513,16 +513,16 @@
 #world_popup_entries_list .wi-group-header,
 #WorldInfo .wi-group-header,
 .wi-group-header {
-    background: #222 !important;
-    background-color: #222 !important;
+    background: color-mix(in srgb, var(--SmartThemeBodyColor) 10%, var(--SmartThemeBlurTintColor)) !important;
+    background-color: color-mix(in srgb, var(--SmartThemeBodyColor) 10%, var(--SmartThemeBlurTintColor)) !important;
     box-shadow: none !important;
 }
 
 #world_popup_entries_list .wi-group-header:hover,
 #WorldInfo .wi-group-header:hover,
 .wi-group-header:hover {
-    background: #333 !important;
-    background-color: #333 !important;
+    background: color-mix(in srgb, var(--SmartThemeBodyColor) 16%, var(--SmartThemeBlurTintColor)) !important;
+    background-color: color-mix(in srgb, var(--SmartThemeBodyColor) 16%, var(--SmartThemeBlurTintColor)) !important;
 }
 
 #world_popup_entries_list .wi-group-header::before,
@@ -536,11 +536,11 @@
     box-shadow: none !important;
 }
 
-/* 在分组区域内重定义CSS变量，覆盖主题的米黄色 */
+/* 在分组区域内重定义CSS变量，覆盖主题的米黄色；用文字色推导，亮暗主题都适用 */
 .wi-group-container,
 .wi-group-content,
 .wi-group-header {
-    --SmartThemeShadowColor: rgba(0, 0, 0, 0.3);
+    --SmartThemeShadowColor: color-mix(in srgb, var(--SmartThemeBodyColor) 12%, transparent);
 }
 
 /* 未分组标题 */
